@@ -1,0 +1,47 @@
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle,#3a281b,#0c0806 70%);transition:opacity .9s}
+#intro.gone{opacity:0;pointer-events:none}
+.intro-book{position:relative;width:min(230px,45vw);aspect-ratio:3/4.2;perspective:1500px;animation:approach 2s ease-out both}
+.ib-pages{position:absolute;inset:6px;background:var(--grain),var(--cream);display:grid;place-items:center}
+.ib-pages span{font:700 clamp(1.5rem,6vw,2rem)/1.1 var(--head);text-align:center;padding:0 .8rem;color:var(--walnut);opacity:0;animation:fade .9s 2.8s forwards}
+.ib-cover{position:absolute;inset:0;transform-origin:left;transform-style:preserve-3d;animation:cover 1.8s 1.3s cubic-bezier(.45,.05,.25,1) forwards}
+.ib-front,.ib-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:3px 8px 8px 3px;box-shadow:0 20px 40px #000a}
+.ib-front{background:var(--grain),#4a2a1f;border:3px double var(--gold);color:#e6cf99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;text-align:center;font:700 1.9rem var(--head);padding:1rem}
+.ib-back{background:var(--grain),#e8dcc3;transform:rotateY(180deg)}
+.ib-light{position:absolute;inset:-60%;pointer-events:none;background:radial-gradient(circle,#ffd98a88,transparent 55%);opacity:0;animation:glow 2s 2s forwards}
+@keyframes approach{from{opacity:0;transform:scale(.6) translateY(30px)}to{opacity:1;transform:scale(1.1)}}
+@keyframes cover{to{transform:rotateY(-162deg)}}
+@keyframes fade{to{opacity:1}}
+@keyframes glow{50%{opacity:1}to{opacity:.55}}
+/* pagpasok ng homepage: nilalaman muna, nav huli */
+body:not(.ready) #nav{transform:translateY(-100%)}
+#nav{transition:transform .7s .9s,box-shadow .3s,background .3s}
+body.ready:not(.instant) .hero h1 span{animation:rise .9s both}
+body.ready:not(.instant) .hero h1 span:nth-child(2){animation-delay:.15s}
+body.ready:not(.instant) .hero h1 span:nth-child(3){animation-delay:.3s}
+body.ready:not(.instant) .lead,body.ready:not(.instant) .hero-art{animation:rise 1s .5s both}
+@keyframes rise{from{opacity:0;translate:0 28px}}
+.view.enter{animation:viewin .55s ease-out}
+@keyframes viewin{from{opacity:0;clip-path:inset(0 0 12% 0)}to{clip-path:inset(0)}}
+.reveal{opacity:0;translate:0 26px;transition:opacity .6s,translate .6s,transform .25s,box-shadow .25s}
+.reveal.in{opacity:1;translate:0 0}
+.feature.in{transform:perspective(800px) rotateX(var(--rx)) rotateY(var(--ry))}
+.feature.in:hover{translate:0 -10px;box-shadow:0 24px 34px #35251c55;transition-delay:0s!important}
+.spine.in:hover,.spine.in:focus-visible{translate:0 -12px;transition-delay:0s!important}.spine.in.picked{translate:0 -26px}
+#portrait.swap{animation:portrait .7s ease-out}
+@keyframes portrait{from{opacity:0;scale:.88;filter:blur(5px)}}
+#info.swap>*{animation:slide .5s both}#info.swap>:nth-child(2){animation-delay:.07s}#info.swap>:nth-child(3){animation-delay:.14s}#info.swap>:nth-child(4){animation-delay:.21s}
+@keyframes slide{from{opacity:0;translate:24px 0}}
+.book.opening{animation:openbook .9s cubic-bezier(.2,.8,.3,1)}
+@keyframes openbook{from{transform:rotateX(18deg) scale(.7);opacity:0;clip-path:inset(-20px 48% -20px 48%)}to{clip-path:inset(-20px -20px -20px -20px)}}
+.qwrap,.path{animation:deal .45s ease-out}
+@keyframes deal{from{opacity:0;transform:translateX(30px) rotate(1deg)}}
+.token.right{animation:pop .45s}.token.wrong{animation:shake .4s}
+@keyframes pop{50%{scale:1.07}}
+@keyframes shake{25%{translate:-6px}75%{translate:6px}}
+#pts.bump{display:inline-block;animation:pop .4s;scale:1}
+.seal{animation:stamp .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stamp{from{scale:2.4;opacity:0;rotate:-30deg}}
+.confetti{position:absolute;top:-14px;width:8px;height:13px;background:var(--gold);animation:fall 2.2s ease-in forwards;pointer-events:none}
+.confetti:nth-of-type(odd){background:var(--forest)}
+@keyframes fall{to{translate:0 600px;rotate:540deg;opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;translate:none}.more{opacity:1;transform:none}}

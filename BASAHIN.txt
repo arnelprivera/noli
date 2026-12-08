@@ -1,0 +1,5 @@
+Para maglagay ng totoong narasyon: ilagay dito ang MP3 (hal. kabanata-01.mp3),
+pagkatapos sa js/chapter-data.js idagdag sa kabanata: audio:"audio-kabanata-01.mp3"
+Kapag walang file, boses ng browser (text-to-speech) ang gagamitin.
+
+Para maglagay ng buong teksto: palitan ang mga talata sa "p" ng kabanata at itakda ang full:true.

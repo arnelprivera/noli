@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NOLI-WEB</title>
+<meta name="theme-color" content="#172A23">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;600&family=Lora:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="animations.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+<div id="intro" aria-label="Pambungad na animasyon">
+  <div class="intro-book"><div class="ib-pages"><span>Noli Me Tangere</span></div><div class="ib-cover"><div class="ib-front"><i>Noli Me Tangere</i><small>José Rizal</small></div><div class="ib-back"></div></div><div class="ib-light"></div></div>
+</div>
+
+<header id="nav">
+  <a class="logo" href="#pambungad">NOLI<em>·</em>WEB</a>
+  <button id="menuBtn" class="icon-btn" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav id="links">
+    <a href="#pambungad">Pambungad</a><a href="#tauhan">Mga Tauhan</a><a href="#kabanata">Mga Kabanata</a><a href="#laro">Interaktibong Laro</a>
+  </nav>
+  <div class="tools">
+    <div id="search"><button id="searchBtn" class="icon-btn" aria-label="Maghanap"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button><input id="q" type="search" placeholder="Maghanap…" autocomplete="off" aria-label="Maghanap"><div id="results" hidden></div></div>
+    <button id="soundBtn" class="icon-btn" aria-pressed="false" title="Tunog ng interface">🔇</button>
+  </div>
+</header>
+
+<main>
+<section id="v-pambungad" class="view">
+  <div class="hero">
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <p class="kicker">Isang digital na aklatan · 1887</p>
+      <h1><span>Noli</span> <span>Me</span> <span>Tangere</span></h1>
+      <p class="lead">Isang nobelang puno ng pag-ibig sa bayan, paglaban sa pang-aapi, at paninindigan para sa kalayaan.</p>
+      <a class="btn gold" href="#pambungad" id="start">Simulan ang Paglalakbay!</a>
+    </div>
+    <div class="hero-art" id="heroArt"></div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <article class="history reveal" id="kasaysayan">
+    <h2>Tuklasin ang Noli Me Tangere</h2>
+    <div class="orn"></div>
+    <p>Ang <em>Noli Me Tangere</em> ay unang nobela ni Dr. José Rizal. Sinimulan niya itong isulat sa Madrid, ipinagpatuloy sa Paris, at tinapos sa Alemanya. Inilimbag ito sa Berlin noong 1887 sa tulong na pinansiyal ng kaibigan niyang si Maximo Viola.</p>
+    <p>Latin ang pamagat na ang ibig sabihin ay “Huwag mo akong salingin,” mula sa Ebanghelyo ni San Juan 20:17. Inihandog ni Rizal ang akda sa kaniyang bayan, at inilarawan ang sakit ng lipunan na tulad ng isang malubhang kanser na kailangang ilantad upang magamot.</p>
+    <ol class="timeline">
+      <li><b>1884</b> Sinimulan ang pagsulat sa Madrid.</li>
+      <li><b>1887</b> Nailimbag sa Berlin.</li>
+      <li><b>1891</b> Lumabas ang karugtong na <em>El Filibusterismo</em>.</li>
+      <li><b>1956</b> Ipinasa ang Batas Rizal (R.A. 1425) na nag-aatas na pag-aralan ang buhay at mga akda ni Rizal.</li>
+    </ol>
+    <p>Ipinakita ng nobela ang pang-aabuso ng ilang prayle at pinunong kolonyal, ang kalagayan ng edukasyon, at ang pagdurusa ng karaniwang Pilipino. Naging mahalaga ito sa paggising ng damdaming makabayan.</p>
+  </article>
+</section>
+
+<section id="v-tauhan" class="view" hidden>
+  <header class="sec-head"><h2>Mga Tauhan</h2><p>Galeriya ng mga lumang larawan. Pumili ng mukha upang makilala. Ang mga larawan ay guhit na pansagisag lamang.</p></header>
+  <div class="gallery" id="gallery">
+    <div class="g-left"><figure class="frame"><div id="portrait"></div><figcaption id="plate"></figcaption></figure><div class="strip" id="strip" role="tablist"></div></div>
+    <div class="g-right" id="info" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="v-kabanata" class="view" hidden>
+  <header class="sec-head"><h2>Mga Kabanata</h2><p>Hilahin ang isang aklat mula sa istante. Buod ng bawat kabanata ang laman, hindi ang orihinal na teksto ni Rizal.</p><p id="resume"></p></header>
+  <div id="shelf"></div>
+  <p id="chName" class="ch-name" aria-live="polite">Ituro ang isang aklat upang makita ang pamagat.</p>
+</section>
+
+<section id="v-laro" class="view" hidden>
+  <header class="sec-head"><h2>Interaktibong Laro</h2><p>Pumili ng daan sa lumang tabla.</p></header>
+  <div id="board" class="board"></div>
+</section>
+</main>
+
+<div id="reader" hidden role="dialog" aria-modal="true" aria-label="Pagbabasa ng kabanata">
+  <div class="r-top"><button class="btn ghost" id="closeReader">← Sa istante</button><span id="rTitle"></span></div>
+  <div class="audio" aria-label="Pagsasalaysay">
+    <button id="aPlay" class="icon-btn" aria-label="I-play">▶</button>
+    <span id="aTime">0:00</span><input id="aSeek" type="range" min="0" max="1000" value="0" aria-label="Posisyon"><span id="aDur">0:00</span>
+    <label>Lakas <input id="aVol" type="range" min="0" max="1" step="0.1" value="1"></label>
+    <select id="aRate" aria-label="Bilis"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
+    <small id="aNote"></small>
+  </div>
+  <div class="stage"><div class="book" id="book"><div class="page left" id="pL"></div><div class="page right" id="pR"></div><button class="edge prev" id="ePrev" aria-label="Nakaraang pahina"></button><button class="edge next" id="eNext" aria-label="Susunod na pahina"></button></div></div>
+  <div class="r-prog"><div class="bar"><i id="rBar"></i></div><span id="rCount"></span></div>
+</div>
+<div id="pop" hidden role="tooltip"></div>
+<footer>NOLI-WEB · Pang-edukasyong proyekto tungkol sa akda ni José Rizal</footer>
+
+<script>setTimeout(function(){var i=document.getElementById("intro");if(i){i.classList.add("gone");document.body.classList.add("ready");setTimeout(function(){i.remove()},900)}},6500)</script>
+<script src="art.js"></script>
+<script src="vocabulary.js"></script>
+<script src="characters.js"></script>
+<script src="chapter-data.js"></script>
+<script src="animations.js"></script>
+<script src="chapters.js"></script>
+<script src="games.js"></script>
+<script src="search.js"></script>
+<script src="navigation.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

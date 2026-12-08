@@ -1,0 +1,59 @@
+@media (max-width:1000px){
+ .cards{grid-template-columns:repeat(2,1fr)}
+ #menuBtn{display:inline-grid;order:3}
+ .logo{margin-right:auto}.tools{order:2}
+ #links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--deep);padding:.5rem 20px 1rem;border-bottom:1px solid var(--gold)}
+ #links.open{display:flex}#links a{width:fit-content;padding:.7em 0}
+ #nav{gap:.3rem}
+}
+@media (hover:none){.more{opacity:1;transform:none}}
+@media (max-width:799px){
+ .hero{grid-template-columns:1fr;text-align:center}.lead{margin-inline:auto}
+ .hbook{width:200px}.hb-cover{font-size:1.5rem}
+ .gallery{grid-template-columns:minmax(0,1fr);gap:1rem}.frame{max-width:240px}.g-right{padding:1.2rem}
+ .path,.opts{grid-template-columns:1fr}.qwrap{flex-direction:column;align-items:center}.qtext{width:100%}
+ #pL{display:none}.pbody{inset:18px 34px 40px;font-size:1rem}.pbody p{text-align:left}
+ .ch-head h3{font-size:1.6rem}
+ #search.open #q{width:36vw}
+ #results{position:fixed;left:8px;right:8px;top:60px;width:auto}
+}
+@media (max-width:520px){.cards{grid-template-columns:1fr}.feature{min-height:0}.match{gap:20px}.word,.def{padding:.5rem;font-size:.8rem}#aVol{width:56px}}
+@media (max-height:520px){.r-top,.audio #aNote{display:none}.r-prog{display:none}#reader{overflow:auto}.stage{min-height:300px}}
+
+/* ===== Dagdag na pang-mobile ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+#nav{padding-top:max(.55rem,env(safe-area-inset-top,0px));padding-left:max(16px,3vw,env(safe-area-inset-left,0px));padding-right:max(16px,3vw,env(safe-area-inset-right,0px))}
+main{padding-top:calc(58px + env(safe-area-inset-top,0px))}
+footer{padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px))}
+#reader{padding-top:max(.6rem,env(safe-area-inset-top,0px));padding-bottom:max(.6rem,env(safe-area-inset-bottom,0px));height:100dvh}
+.btn,.token,.strip button,.spine,.tile,#links a{touch-action:manipulation}
+input,select,textarea{font-size:16px}
+@media (max-width:799px){
+ .icon-btn{min-width:44px;height:44px}
+ .hero{padding-top:2.5rem;padding-bottom:2.5rem}
+ .hero h1{font-size:clamp(2.8rem,14vw,4.5rem)}
+ .cards{padding:2rem 16px}
+ .history{padding-inline:18px}
+ .gallery{padding:1.2rem 14px;gap:1rem}
+ .g-right h3{font-size:2rem}
+ .strip button{flex-basis:56px}
+ #shelf{--row:176px;padding:0 6px;border-width:8px}
+ .spine{width:38px}
+ .board{border-width:8px;padding:1rem .8rem}
+ .tile{padding:1.4rem .8rem .8rem}
+ .token{min-height:44px}
+ .reveal-pic{width:120px}
+ .r-top{gap:.5rem}
+ .audio{gap:.3rem .5rem}
+ .audio select{min-height:36px}
+ #aSeek{flex:1;min-width:90px}
+ .book{max-height:none}
+ .pbody{inset:16px 22px 40px;font-size:1.02rem}
+ #pop{left:8px!important;right:8px;width:auto;bottom:max(12px,env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:380px){
+ .logo{font-size:1.3rem}
+ #search.open #q{width:30vw}
+ .pbody{inset:14px 16px 38px;font-size:.98rem}
+}
